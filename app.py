@@ -69,19 +69,15 @@ def get_product(product_id):
     conn.close()
     return {'id': product[0], 'name': product[1], 'price': product[2], 'file_path': product[3], 'image_path': product[4]} if product else None
 
-def login_required(f):
-    @wraps(f)
-    def decorated_function(*args, **kwargs):
-        if not session.get('logged_in'):
-            return redirect(url_for('login'))
-        return f(*args, **kwargs)
-    return decorated_function
-
-# Sample digital products
-PRODUCTS = [
-    {'id': 1, 'name': 'Ebook: Learn Python', 'price': 5.00, 'file': 'files/ebook-python.pdf'},
-    {'id': 2, 'name': 'Music Pack', 'price': 3.00, 'file': 'files/music-pack.zip'},
-]
+def add_product(name, price, file_path, image_path):
+    conn = sqlite3.connect(DATABASE)
+    c = conn.cursor()
+    c.execute(
+        "INSERT INTO products (name, price, file_path, image_path) VALUES (?, ?, ?, ?)",
+        (name, price, file_path, image_path)
+    )
+    conn.commit()
+    conn.close()
 
 @app.route('/')
 def index():
