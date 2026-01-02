@@ -1,76 +1,156 @@
+{% extends "base.html" %}
 
+{% block title %}Pulse Digital Store{% endblock %}
 
-<!DOCTYPE html>
-<html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Digital Store</title>
-    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
-    <style>
-        .hero {
-            background: linear-gradient(90deg, #28a745 60%, #6c757d 100%);
-            color: #fff;
-            padding: 60px 0 40px 0;
-            text-align: center;
-            margin-bottom: 40px;
-        }
-        .product-img {
-            width: 100%;
-            height: 180px;
-            object-fit: cover;
-            border-radius: 8px 8px 0 0;
-        }
-        .footer {
-            background: #343a40;
-            color: #fff;
-            padding: 20px 0;
-            text-align: center;
-            margin-top: 40px;
-        }
-    </style>
-</head>
-<body class="bg-light">
-<nav class="navbar navbar-expand-lg navbar-dark bg-success">
-  <div class="container-fluid">
-    <a class="navbar-brand" href="/">
-      <img src="/static/logo.svg" alt="Store Logo" style="height: 40px; width: auto;">
-    </a>
-    <div class="d-flex">
-      <a class="btn btn-light" href="/cart">Cart</a>
+{% block content %}
+<section class="hero">
+  <div class="container">
+    <div class="row align-items-center">
+      <div class="col-lg-6">
+        <span class="hero-badge mb-3">
+          <span class="badge text-bg-warning text-dark">New</span>
+          Weekly drops of premium digital assets
+        </span>
+        <h1 class="display-5 fw-bold">Sell and download digital products in minutes.</h1>
+        <p class="lead text-light opacity-75">
+          Pulse Digital is your launchpad for ebooks, music packs, templates, and design assets. Fast checkout with KHQR and instant access for every buyer.
+        </p>
+        <div class="d-flex flex-wrap gap-3 mt-4">
+          <a href="#products" class="btn btn-warning btn-lg">Shop bestsellers</a>
+          <a href="#how-it-works" class="btn btn-outline-light btn-lg">How it works</a>
+        </div>
+        <div class="mt-4 text-light opacity-75 d-flex gap-4">
+          <div>
+            <h4 class="fw-semibold mb-0">2K+</h4>
+            <small>Downloads this month</small>
+          </div>
+          <div>
+            <h4 class="fw-semibold mb-0">4.9/5</h4>
+            <small>Average product rating</small>
+          </div>
+        </div>
+      </div>
+      <div class="col-lg-5 offset-lg-1">
+        <div class="hero-card">
+          <h3 class="fw-bold">Creator Starter Bundle</h3>
+          <p class="text-muted">Get every template, workbook, and sound pack in one instant download.</p>
+          <ul class="list-unstyled text-muted highlight-list">
+            <li>✅ 12 plug-and-play templates</li>
+            <li>✅ 6 bonus audio packs</li>
+            <li>✅ Lifetime updates</li>
+          </ul>
+          <div class="d-flex align-items-center justify-content-between">
+            <span class="badge-soft">Bundle price</span>
+            <strong class="fs-4 text-dark">$19.00</strong>
+          </div>
+          <a href="#products" class="btn btn-dark w-100 mt-3">Grab the bundle</a>
+        </div>
+      </div>
     </div>
   </div>
-</nav>
-<div class="hero">
-    <div class="container">
-        <h1 class="display-4 fw-bold">Welcome to Digital Store</h1>
-        <p class="lead">Buy and instantly download ebooks, music, and more. Fast, secure, and easy payment with KHQR.</p>
-        <a href="#products" class="btn btn-warning btn-lg mt-3">Shop Now</a>
+</section>
+
+<section class="py-5" id="products">
+  <div class="container">
+    <div class="d-flex flex-column flex-lg-row justify-content-between align-items-lg-center mb-4">
+      <div>
+        <h2 class="section-title">Featured digital products</h2>
+        <p class="section-subtitle">Hand-picked downloads crafted to help you learn, launch, and scale.</p>
+      </div>
+      <a class="btn btn-outline-dark" href="/cart">View cart</a>
     </div>
-</div>
-<div class="container" id="products">
-    <h2 class="mb-4">Featured Products</h2>
-    <div class="row">
-        {% for product in products %}
-        <div class="col-md-4 mb-4">
-            <div class="card h-100 shadow-sm">
-                <img src="/{{ product.image_path }}" class="product-img" alt="{{ product.name }}">
-                <div class="card-body d-flex flex-column">
-                    <h5 class="card-title">{{ product.name }}</h5>
-                    <p class="card-text">${{ product.price }}</p>
-                    <p class="card-text text-muted">Instant digital download</p>
-                    <a href="/add_to_cart/{{ product.id }}" class="btn btn-primary mt-auto">Add to Cart</a>
-                </div>
-            </div>
+    <div class="row g-4">
+      {% for product in products %}
+      <div class="col-md-6 col-lg-4">
+        <div class="product-card h-100">
+          <img src="/{{ product.image_path }}" alt="{{ product.name }}">
+          <span class="badge-soft">Instant download</span>
+          <h5 class="mt-3 fw-semibold">{{ product.name }}</h5>
+          <p class="text-muted">Curated to help you move faster with high-quality digital content.</p>
+          <div class="product-meta">
+            <span class="fw-bold fs-5">${{ product.price }}</span>
+            <a href="/add_to_cart/{{ product.id }}" class="btn btn-primary">Add to cart</a>
+          </div>
         </div>
-        {% endfor %}
+      </div>
+      {% endfor %}
     </div>
-</div>
-<div class="footer">
-    <div class="container">
-        &copy; 2025 Digital Store. All rights reserved.
+  </div>
+</section>
+
+<section class="py-5 bg-light" id="how-it-works">
+  <div class="container">
+    <h2 class="section-title text-center">How it works</h2>
+    <p class="section-subtitle text-center">From checkout to download in three simple steps.</p>
+    <div class="row g-4">
+      <div class="col-md-4">
+        <div class="feature-card h-100">
+          <h5 class="fw-semibold">1. Choose a product</h5>
+          <p class="text-muted">Browse our digital library and add the tools you need to your cart.</p>
+        </div>
+      </div>
+      <div class="col-md-4">
+        <div class="feature-card h-100">
+          <h5 class="fw-semibold">2. Pay securely</h5>
+          <p class="text-muted">Checkout in seconds with KHQR—trusted, fast, and mobile-friendly.</p>
+        </div>
+      </div>
+      <div class="col-md-4">
+        <div class="feature-card h-100">
+          <h5 class="fw-semibold">3. Download instantly</h5>
+          <p class="text-muted">Access your files right after payment. No waiting, no email delays.</p>
+        </div>
+      </div>
     </div>
-</div>
-<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
-</body>
-</html>
+  </div>
+</section>
+
+<section class="py-5" id="faq">
+  <div class="container">
+    <div class="row g-4 align-items-start">
+      <div class="col-lg-6">
+        <h2 class="section-title">FAQ</h2>
+        <p class="section-subtitle">Everything you need to know before you buy.</p>
+        <div class="callout">
+          <h6 class="fw-semibold">Need a custom bundle?</h6>
+          <p class="mb-0 text-muted">Email us and we will build a pack tailored to your team.</p>
+        </div>
+      </div>
+      <div class="col-lg-6">
+        <div class="accordion" id="faqAccordion">
+          <div class="accordion-item">
+            <h2 class="accordion-header" id="faqOne">
+              <button class="accordion-button" type="button" data-bs-toggle="collapse" data-bs-target="#faqCollapseOne" aria-expanded="true" aria-controls="faqCollapseOne">
+                Do I get updates after purchase?
+              </button>
+            </h2>
+            <div id="faqCollapseOne" class="accordion-collapse collapse show" aria-labelledby="faqOne" data-bs-parent="#faqAccordion">
+              <div class="accordion-body">Yes. Every purchase includes lifetime updates and future revisions.</div>
+            </div>
+          </div>
+          <div class="accordion-item">
+            <h2 class="accordion-header" id="faqTwo">
+              <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#faqCollapseTwo" aria-expanded="false" aria-controls="faqCollapseTwo">
+                Can I access my downloads later?
+              </button>
+            </h2>
+            <div id="faqCollapseTwo" class="accordion-collapse collapse" aria-labelledby="faqTwo" data-bs-parent="#faqAccordion">
+              <div class="accordion-body">You can re-download your files anytime from the checkout confirmation page.</div>
+            </div>
+          </div>
+          <div class="accordion-item">
+            <h2 class="accordion-header" id="faqThree">
+              <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#faqCollapseThree" aria-expanded="false" aria-controls="faqCollapseThree">
+                What file types are included?
+              </button>
+            </h2>
+            <div id="faqCollapseThree" class="accordion-collapse collapse" aria-labelledby="faqThree" data-bs-parent="#faqAccordion">
+              <div class="accordion-body">You will receive PDFs, ZIP packs, and editable templates depending on the product.</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+{% endblock %}

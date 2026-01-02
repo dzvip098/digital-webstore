@@ -1,0 +1,139 @@
+:root {
+  --brand-primary: #7c3aed;
+  --brand-dark: #111827;
+  --brand-soft: #1f2937;
+  --brand-accent: #f59e0b;
+}
+
+body {
+  font-family: "Inter", "Segoe UI", system-ui, -apple-system, sans-serif;
+  background-color: #f8fafc;
+  color: #0f172a;
+}
+
+.brand-logo {
+  height: 36px;
+  width: auto;
+}
+
+.hero {
+  background: radial-gradient(circle at top left, rgba(124, 58, 237, 0.35), transparent 60%),
+    linear-gradient(120deg, #111827 0%, #1f2937 55%, #0f172a 100%);
+  color: #f8fafc;
+  padding: 5rem 0 4rem;
+}
+
+.hero-badge {
+  background: rgba(124, 58, 237, 0.2);
+  color: #e9d5ff;
+  border: 1px solid rgba(124, 58, 237, 0.4);
+  border-radius: 999px;
+  padding: 0.35rem 0.85rem;
+  font-size: 0.85rem;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.hero-card {
+  background: #ffffff;
+  border-radius: 18px;
+  box-shadow: 0 20px 40px rgba(15, 23, 42, 0.15);
+  padding: 2rem;
+}
+
+.section-title {
+  font-weight: 700;
+  font-size: 2rem;
+  margin-bottom: 1rem;
+}
+
+.section-subtitle {
+  color: #475569;
+  margin-bottom: 2rem;
+}
+
+.feature-card,
+.product-card,
+.highlight-card {
+  background: #fff;
+  border-radius: 16px;
+  padding: 1.5rem;
+  border: 1px solid #e2e8f0;
+  box-shadow: 0 10px 20px rgba(15, 23, 42, 0.06);
+  height: 100%;
+}
+
+.product-card img {
+  width: 100%;
+  height: 180px;
+  object-fit: cover;
+  border-radius: 12px;
+  margin-bottom: 1rem;
+}
+
+.product-meta {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-top: 1rem;
+}
+
+.badge-soft {
+  background: rgba(124, 58, 237, 0.1);
+  color: #6d28d9;
+  border-radius: 999px;
+  padding: 0.35rem 0.75rem;
+  font-weight: 600;
+  font-size: 0.75rem;
+}
+
+.highlight-list li {
+  margin-bottom: 0.75rem;
+}
+
+.qr-box {
+  background: #ecfdf3;
+  border-radius: 16px;
+  padding: 2rem;
+  border: 1px solid #bbf7d0;
+}
+
+.footer {
+  background: #0f172a;
+  color: #f8fafc;
+  padding: 2.5rem 0;
+  margin-top: 4rem;
+}
+
+.table-card {
+  background: #fff;
+  border-radius: 12px;
+  padding: 1.5rem;
+  border: 1px solid #e2e8f0;
+}
+
+.form-card {
+  background: #fff;
+  border-radius: 16px;
+  padding: 2rem;
+  border: 1px solid #e2e8f0;
+  box-shadow: 0 10px 25px rgba(15, 23, 42, 0.08);
+}
+
+.callout {
+  background: #fff7ed;
+  border: 1px solid #fed7aa;
+  border-radius: 12px;
+  padding: 1.5rem;
+}
+
+@media (max-width: 991px) {
+  .hero {
+    padding: 4rem 0 3rem;
+  }
+
+  .hero-card {
+    margin-top: 2rem;
+  }
+}
